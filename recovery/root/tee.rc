@@ -1,24 +1,24 @@
 on init
-    #create mountpoint for /mnt/vendor/persist partition
-    mkdir /mnt/vendor/persist 0771 system system
+    #create mountpoint for /persist partition
+    mkdir /persist 0771 system system
 
 on post-fs
-    chown system system /mnt/vendor/persist
-    chmod 0771 /mnt/vendor/persist
+    chown system system /persist
+    chmod 0771 /persist
 
-    # We restorecon /mnt/vendor/persist to set SEPolicy label.
-    restorecon /mnt/vendor/persist
+    # We restorecon /persist to set SEPolicy label.
+    restorecon /persist
 
     # Create mcRegistry to store failure record
-    mkdir /mnt/vendor/persist/mcRegistry 0771 system system
-    mkdir /mnt/vendor/persist/paytrigger
-    chown system system /mnt/vendor/persist/paytrigger
-    chmod 0777 /mnt/vendor/persist/paytrigger
+    mkdir /persist/mcRegistry 0771 system system
+    mkdir /persist/paytrigger
+    chown system system /persist/paytrigger
+    chmod 0777 /persist/paytrigger
 
     #BSP: Create startPara for anti-crack by xiaolin.wu 20231225 start
-    mkdir /mnt/vendor/persist/startPara
-    chown system system /mnt/vendor/persist/startPara
-    chmod 0777 /mnt/vendor/persist/startPara
+    mkdir /persist/startPara
+    chown system system /persist/startPara
+    chmod 0777 /persist/startPara
     mkdir /tranfs/startPara
     chown system system /tranfs/startPara
     chmod 0777 /tranfs/startPara
