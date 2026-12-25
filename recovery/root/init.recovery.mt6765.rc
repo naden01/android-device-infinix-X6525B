@@ -1,4 +1,5 @@
 import /tee.rc
+import /trustonic.rc
 import /init.custom.rc
 
 on init

@@ -11,3 +11,7 @@ ro.crypto.support_metadata_encrypt=true
 # TEE / Gatekeeper (needed to verify pattern/PIN when decrypting /data)
 ro.hardware.gatekeeper=trustonic
 ro.hardware.kmsetkey=trustonic
+keymaster_ver=4.1
+ro.vendor.keymaster_version=4.1
+ro.vendor.mtk_tee_gp_support=1
+ro.vendor.mtk_trustonic_tee_support=1
