@@ -50,6 +50,13 @@ service keymaster_attestation-1-1 /system/bin/vendor.mediatek.hardware.keymaster
     disabled
     seclabel u:r:recovery:s0
 
+service create_pl_dev /system/bin/create_pl_dev
+    user root
+    group root system
+    oneshot
+    disabled
+    seclabel u:r:recovery:s0
+
 on property:hwservicemanager.ready=true
     start mobicore
     start keymaster-4-1
@@ -101,11 +108,42 @@ on post-fs
     symlink /dev/block/by-name/preloader_a /dev/block/by-name/preloader_emmc_a
     symlink /dev/block/by-name/preloader_b /dev/block/by-name/preloader_emmc_b
     symlink /dev/block/platform/bootdevice /dev/block/bootdevice
-    symlink /dev/block/mapper/pl_a /dev/block/by-name/preloader_raw_a
-    symlink /dev/block/mapper/pl_b /dev/block/by-name/preloader_raw_b
 
     exec u:r:update_engine:s0 root root -- /system/bin/mtk_plpath_utils
 on boot
     start boot-hal-1-2
     start health-hal-2-1
+
+    start create_pl_dev
+
+    # 2s each: the dm devices appear within milliseconds of the service starting,
+    # and 'on boot' actions from this file run before the recovery service starts.
+    wait /dev/block/mapper/preloader_raw_a 2
+    wait /dev/block/mapper/preloader_raw_b 2
+
+    # Keep the old naming alive for anything that resolved preloader_raw_* through it.
+    # Not in /dev/block/mapper: Unmap_Super_Devices() destroys every mapper entry
+    # except userdata, and a pl_* alias (not a real dm name) makes it fail.
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/by-name/pl_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/by-name/pl_b
+
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/by-name/preloader_raw_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/by-name/preloader_raw_b
+
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/platform/bootdevice/by-name/preloader_raw_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/platform/bootdevice/by-name/preloader_raw_b
+
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/platform/11270000.ufshci/by-name/preloader_raw_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/platform/11270000.ufshci/by-name/preloader_raw_b
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/platform/soc/11270000.ufshci/by-name/preloader_raw_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/platform/soc/11270000.ufshci/by-name/preloader_raw_b
+
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/platform/11230000.mmc/by-name/preloader_raw_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/platform/11230000.mmc/by-name/preloader_raw_b
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/platform/soc/11230000.mmc/by-name/preloader_raw_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/platform/soc/11230000.mmc/by-name/preloader_raw_b
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/platform/11230000.msdc/by-name/preloader_raw_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/platform/11230000.msdc/by-name/preloader_raw_b
+    symlink /dev/block/mapper/preloader_raw_a /dev/block/platform/soc/11230000.msdc/by-name/preloader_raw_a
+    symlink /dev/block/mapper/preloader_raw_b /dev/block/platform/soc/11230000.msdc/by-name/preloader_raw_b
 

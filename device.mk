@@ -55,8 +55,7 @@ PRODUCT_PACKAGES += \
 
 # MTK platform modules
 PRODUCT_PACKAGES += \
-    create_pl_dev \
-    create_pl_dev.recovery
+    create_pl_dev
 
 PRODUCT_PACKAGES_DEBUG += \
     update_engine_client
