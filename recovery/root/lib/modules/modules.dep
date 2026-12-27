@@ -157,3 +157,22 @@
 /lib/modules/mtk_mm_heap.ko:
 /lib/modules/uload_ind.ko: /lib/modules/load_track.ko
 /lib/modules/mac80211.ko: /lib/modules/cfg80211.ko
+/lib/modules/mtk_gpu_hal.ko:
+/lib/modules/Upower.ko: /lib/modules/mediatek_static_power.ko
+/lib/modules/mtk_bp_thl.ko:
+/lib/modules/mtk_gpufreq_mt6765.ko: /lib/modules/mediatek_static_power.ko /lib/modules/mtk_gpufreq_wrapper.ko /lib/modules/mtk_gpu_hal.ko /lib/modules/mtk_pbm.ko /lib/modules/mtk_dynamic_loading_throttling.ko /lib/modules/mtk_low_battery_throttling.ko
+/lib/modules/mediatek_static_power.ko:
+/lib/modules/ccmni.ko: /lib/modules/rps_perf.ko
+/lib/modules/ccci_util_lib.ko:
+/lib/modules/conn_md_drv.ko:
+/lib/modules/connadp.ko:
+/lib/modules/rps_perf.ko:
+/lib/modules/mtk_pbm.ko: /lib/modules/mtk_dynamic_loading_throttling.ko /lib/modules/mtk_low_battery_throttling.ko
+/lib/modules/imgsensor_isp4_c.ko: /lib/modules/trancam_driver_elapsedtime.ko
+/lib/modules/mtk_ppm_v3.ko: /lib/modules/Upower.ko /lib/modules/mtk_battery_oc_throttling.ko /lib/modules/mtk_bp_thl.ko /lib/modules/mediatek_static_power.ko /lib/modules/mtk_pbm.ko /lib/modules/mtk_dynamic_loading_throttling.ko /lib/modules/mtk_low_battery_throttling.ko
+/lib/modules/mtk_gpufreq_wrapper.ko: /lib/modules/mtk_gpu_hal.ko /lib/modules/mtk_pbm.ko /lib/modules/mtk_dynamic_loading_throttling.ko /lib/modules/mtk_low_battery_throttling.ko
+/lib/modules/ccci_md_all.ko: /lib/modules/transsion_tranlog.ko /lib/modules/ccmni.ko /lib/modules/rps_perf.ko /lib/modules/conn_md_drv.ko /lib/modules/mtk_mdpm_v1.ko /lib/modules/ccci_auxadc.ko /lib/modules/ccci_util_lib.ko /lib/modules/mtk_pbm.ko /lib/modules/mtk_dynamic_loading_throttling.ko /lib/modules/mtk_low_battery_throttling.ko
+/lib/modules/trancam_driver_elapsedtime.ko:
+/lib/modules/mtk_mdpm_v1.ko:
+/lib/modules/ccci_auxadc.ko: /lib/modules/ccci_util_lib.ko
+/lib/modules/thermal_monitor.ko: /lib/modules/ccci_md_all.ko /lib/modules/transsion_tranlog.ko /lib/modules/ccmni.ko /lib/modules/rps_perf.ko /lib/modules/conn_md_drv.ko /lib/modules/mtk_mdpm_v1.ko /lib/modules/ccci_auxadc.ko /lib/modules/ccci_util_lib.ko /lib/modules/imgsensor_isp4_c.ko /lib/modules/trancam_driver_elapsedtime.ko /lib/modules/connadp.ko /lib/modules/mtk_ppm_v3.ko /lib/modules/Upower.ko /lib/modules/mtk_battery_oc_throttling.ko /lib/modules/mtk_bp_thl.ko /lib/modules/mtk_gpufreq_mt6765.ko /lib/modules/mediatek_static_power.ko /lib/modules/mtk_gpufreq_wrapper.ko /lib/modules/mtk_gpu_hal.ko /lib/modules/mtk_pbm.ko /lib/modules/mtk_dynamic_loading_throttling.ko /lib/modules/mtk_low_battery_throttling.ko

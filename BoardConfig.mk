@@ -180,7 +180,7 @@ TW_DEFAULT_BRIGHTNESS := 1200
 TW_NO_SCREEN_BLANK := true
 
 # CPU temperature
-TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone5/temp
+TW_CUSTOM_CPU_TEMP_PATH := /tmp/cpu_temp
 
 # Tools
 TW_INCLUDE_FB2PNG := true
