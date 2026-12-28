@@ -4,7 +4,8 @@
 zone=""
 for z in /sys/class/thermal/thermal_zone*; do
     [ -r "$z/type" ] || continue
-    case "$(cat "$z/type" 2>/dev/null)" in
+    read -r type < "$z/type" 2>/dev/null
+    case "$type" in
         *[Cc][Pp][Uu]*) zone="$z/temp"; break ;;
     esac
 done
