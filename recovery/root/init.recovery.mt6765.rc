@@ -101,6 +101,12 @@ on fs && property:ro.debuggable=0
     start adbd
 
 on post-fs
+    # Bind the kernel transient LED trigger; TWRP vibrate() waits for
+    # /sys/class/leds/vibrator/{activate,duration}. state=1 makes the
+    # trigger's active brightness LED_FULL instead of the default LED_OFF.
+    write /sys/class/leds/vibrator/trigger transient
+    write /sys/class/leds/vibrator/state 1
+
     start mtk.plpath.utils.link
 
     symlink /dev/block/mmcblk0boot0 /dev/block/by-name/preloader_a
