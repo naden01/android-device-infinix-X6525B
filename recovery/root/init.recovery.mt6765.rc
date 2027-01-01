@@ -120,6 +120,9 @@ on boot
     start boot-hal-1-2
     start health-hal-2-1
 
+    # OrangeFox flashlight toggle: writes brightness to /of_flashlight/brightness
+    symlink /sys/class/torch/torch/torch_level /of_flashlight/brightness
+
     start create_pl_dev
 
     # 2s each: the dm devices appear within milliseconds of the service starting,
